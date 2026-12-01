@@ -1,5 +1,6 @@
 import cardWide from "public/social-card-wide.png";
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { comic_mono, lilita_one } from "fonts/fonts";
 import "@/global/global.css";
 
@@ -77,7 +78,16 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${comic_mono.variable} ${lilita_one.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Cloudflare Web Analytics */}
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "ea419875ecf84d3b987b73a7ff7dccbf"}'
+          strategy="afterInteractive"
+        />
+        {/* End Cloudflare Web Analytics */}
+      </body>
     </html>
   );
 }
