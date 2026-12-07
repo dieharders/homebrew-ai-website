@@ -62,6 +62,10 @@ export const metadata: Metadata = {
   },
 };
 
+const isProduction =
+  process.env.NODE_ENV === "production" &&
+  (process.env.VERCEL_ENV ?? "production") === "production";
+
 export default function RootLayout({
   // `children` will be populated with nested layouts or pages
   children,
@@ -80,12 +84,15 @@ export default function RootLayout({
     >
       <body>
         {children}
-        {/* Cloudflare Web Analytics */}
-        <Script
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon='{"token": "ea419875ecf84d3b987b73a7ff7dccbf"}'
-          strategy="afterInteractive"
-        />
+        {/* Cloudflare Web Analytics, in production only: not under `next dev`, and not in a
+            Vercel preview deployment, so local and preview visits stay out of the numbers. */}
+        {isProduction && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "ea419875ecf84d3b987b73a7ff7dccbf"}'
+            strategy="afterInteractive"
+          />
+        )}
         {/* End Cloudflare Web Analytics */}
       </body>
     </html>
