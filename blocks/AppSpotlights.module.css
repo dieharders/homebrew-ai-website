@@ -143,73 +143,6 @@
   color: var(--text);
 }
 
-.features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5) var(--space-6);
-  margin: 0 0 var(--space-6);
-}
-
-@media screen and (min-width: 560px) {
-  .features {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* "Show more" toggle for the feature cards. */
-/* The accent darkened toward ink, so light accents (FileBuff's amber) stay
-   readable on the pastel grounds. */
-.moreToggle {
-  margin-bottom: var(--space-6);
-  font-size: 0.95rem;
-  color: color-mix(in srgb, var(--app-accent), var(--ink) 35%);
-}
-
-.moreToggle:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* A solid card, near-white in the section's hue, so the copy doesn't sit on
-   the doodles. */
-.feature {
-  padding: var(--space-4);
-  border-radius: var(--ui-radius-md);
-  background: color-mix(in srgb, var(--ground), #fff 75%);
-  border: 1.5px solid color-mix(in srgb, var(--app-accent) 25%, var(--ground));
-}
-
-.feature dt {
-  margin-bottom: var(--space-1);
-}
-
-.featureLabel {
-  display: block;
-  margin-bottom: 2px;
-  font-family: var(--font-comic-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  /* Comic Mono tops out at 700, which still reads light at this size; a hair
-     of stroke in the text's own colour thickens it to read as bold. */
-  -webkit-text-stroke: 0.5px currentColor;
-  letter-spacing: 1px;
-  color: color-mix(in srgb, var(--app-accent), var(--ink) 35%);
-}
-
-.featureTitle {
-  display: block;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text);
-}
-
-.featureText {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: var(--text-shade);
-}
-
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -396,9 +329,8 @@
  * that is still being read. `exit 100%` is always "bottom edge at the top",
  * and the 30vh offset is in scroll distance, so it's height-independent.
  *
- * .details holds the RevealMore region, so its "in" range uses `cover`
- * offsets in viewport units (measured from its top edge entering) instead of
- * percentages of its own height — expanding it can't rewind a finished "in".
+ * .details' "in" range uses `cover` offsets in viewport units (measured
+ * from its top edge entering) instead of percentages of its own height.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {

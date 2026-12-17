@@ -2,8 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import styles from "./AppSpotlights.module.css";
 import Section from "@/components/Section";
-import RevealMore from "@/components/RevealMore";
 import HashLink from "@/components/HashLink";
+import FeatureTabs from "./FeatureTabs";
 import { lilita_one } from "fonts/fonts";
 import { cx } from "../utils/common";
 import {
@@ -87,30 +87,12 @@ export default function AppSpotlights(p: {
                     </HashLink>
                   )}
                 </div>
-
-                {/* Collapsed visually only: the cards are still in the HTML
-                    for crawlers. */}
-                <RevealMore
-                  buttonClassName={styles.moreToggle}
-                  moreLabel="More details"
-                  lessLabel="Hide details"
-                >
-                  <dl className={styles.features}>
-                    {app.features.map((f) => (
-                      <div key={f.label} className={styles.feature}>
-                        <dt>
-                          <span className={styles.featureLabel}>{f.label}</span>
-                          <span className={styles.featureTitle}>{f.title}</span>
-                        </dt>
-                        <dd className={styles.featureText}>{f.text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </RevealMore>
               </div>
 
               <div className={styles.media}>
                 <div className={styles.mediaInner}>{p.media[app.id]}</div>
+                {/* The app's features, as tabs under the visual. */}
+                <FeatureTabs idBase={app.id} features={app.features} />
               </div>
             </article>
           </Section>
