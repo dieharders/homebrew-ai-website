@@ -54,6 +54,9 @@ export const STATUS_LABEL: Record<T_AppStatus, string> = {
   soon: "Coming soon",
 };
 
+/** Cosmix, the asset registry agents search, license and download from. */
+export const COSMIX_URL = "https://cosmix.openbrew.ai";
+
 /** Off-site subdomain, so links need target/rel and get crawled cross-host. */
 export const isExternal = (app: T_App) => /^https?:\/\//.test(app.href);
 

@@ -11,7 +11,7 @@ import logoBadge from "../public/logo-badge.svg";
 import styles from "./Header.module.css";
 import { cx } from "@/utils/common";
 import { scrollToHashOnClick } from "@/utils/hashLink";
-import { APPS, STATUS_LABEL, isExternal } from "@/data/apps";
+import { APPS, COSMIX_URL, STATUS_LABEL, isExternal } from "@/data/apps";
 
 export interface NavItem {
   label: string;
@@ -57,7 +57,7 @@ export default function Header(p: {
         setIsMenuOpen(false);
       }
     };
-    // Escape closes the panel and hands focus back to the Apps button, so
+    // Escape closes the panel and hands focus back to the Products button, so
     // keyboard users can dismiss it without hunting for an outside click.
     const handleKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
@@ -85,7 +85,7 @@ export default function Header(p: {
   const appLinks = () => (
     <>
       <p className="mt-2 px-3 pt-2 pb-1 text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-        AI Apps
+        Apps
       </p>
       {APPS.map((app) => (
         <Link
@@ -117,6 +117,26 @@ export default function Header(p: {
           <span className="text-base font-semibold">{app.name}</span>
         </Link>
       ))}
+
+      <p className="mt-2 px-3 pt-2 pb-1 text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+        Services
+      </p>
+      <Link
+        href={COSMIX_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={appLinkClass}
+        onClick={() => setIsMenuOpen(false)}
+      >
+        <span
+          className="flex size-9 shrink-0 items-center justify-center rounded-md"
+          title="Cosmix: the asset registry for personal agents"
+        >
+          {/* The registry mark, as in the AssetRegistry section. */}
+          <img src="/icons/registry.svg" alt="" width={36} height={36} />
+        </span>
+        <span className="text-base font-semibold">Cosmix</span>
+      </Link>
     </>
   );
 
@@ -159,7 +179,7 @@ export default function Header(p: {
                 aria-expanded={isMenuOpen}
                 aria-controls={appsPanelId}
               >
-                Apps
+                Products
                 <svg
                   width="16"
                   height="16"

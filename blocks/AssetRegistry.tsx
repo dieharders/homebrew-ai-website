@@ -3,13 +3,14 @@ import Section, { type T_Background } from "@/components/Section";
 import { lilita_one } from "fonts/fonts";
 import { cx } from "../utils/common";
 import RegistryMock from "@/components/mocks/RegistryMock";
-import { STATUS_LABEL } from "@/data/apps";
+import Button from "@/components/Button";
+import { COSMIX_URL } from "@/data/apps";
 
 const CATEGORIES = ["UI", "Sound", "3D", "Video", "Images"];
 
 /**
  * The asset registry: the shared library every app (and any third-party
- * agent) pulls building blocks from. Planned, so it's framed as what's coming.
+ * agent) pulls building blocks from, live at cosmix.openbrew.ai.
  */
 export default function AssetRegistry(p: {
   id?: string;
@@ -21,7 +22,7 @@ export default function AssetRegistry(p: {
         <div>
           {/* <div className={styles.accentLine} /> */}
           <div className={styles.identity}>
-            {/* The registry's mark. Decorative: the heading below names it. Loaded as an image,
+            {/* The registry's mark. Decorative: the name beside it says what it is. Loaded as an image,
                 like the app marks, so its gradient ids can't clash with the page's. */}
             <img
               src="/icons/registry.svg"
@@ -32,7 +33,7 @@ export default function AssetRegistry(p: {
               className={styles.icon}
               draggable={false}
             />
-            <span className={styles.status}>{STATUS_LABEL["in-progress"]}</span>
+            <span className={styles.name}>Cosmix</span>
           </div>
           <h2 className={cx(lilita_one.className, styles.title)}>
             The asset registry built for personal agents
@@ -40,7 +41,7 @@ export default function AssetRegistry(p: {
           <p className={styles.lead}>
             One source for creative assets. Agents can pull what they need:
             search, license, download and modify production-ready assets from
-            the registry.
+            the registry. Save space, save time, save tokens.
           </p>
 
           <ul className={styles.categories}>
@@ -50,6 +51,31 @@ export default function AssetRegistry(p: {
               </li>
             ))}
           </ul>
+
+          <Button
+            href={COSMIX_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open Cosmix in a new tab"
+            className="gap-2"
+          >
+            Visit
+            {/* Screen readers get the full name; the arrow marks an external link. */}
+            <span className="sr-only"> Cosmix</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 11 11 5M6 5h5v5" />
+            </svg>
+          </Button>
         </div>
 
         <RegistryMock />
