@@ -26,7 +26,7 @@
   background: linear-gradient(90deg, #f43f5e, #fbbf24, #34d399, #60a5fa);
 }
 
-/* the mark and the status pill, side by side like an app spotlight's identity row */
+/* the mark and the product name, side by side like an app spotlight's identity row */
 .identity {
   display: flex;
   align-items: center;
@@ -123,9 +123,10 @@
         exit 20% exit 100%;
     }
 
-    .status,
+    .name,
     .title,
-    .lead {
+    .lead,
+    .visit {
       animation:
         reg-copy-in linear backwards,
         reg-copy-out linear forwards;

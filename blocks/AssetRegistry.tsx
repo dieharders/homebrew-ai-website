@@ -52,7 +52,7 @@ export default function AssetRegistry(p: {
             target="_blank"
             rel="noopener noreferrer"
             title="Open Cosmix in a new tab"
-            className="gap-2"
+            className={cx(styles.visit, "gap-2")}
           >
             Visit
             {/* Screen readers get the full name; the arrow marks an external link. */}
