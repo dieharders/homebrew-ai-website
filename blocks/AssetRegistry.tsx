@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import styles from "./AssetRegistry.module.css";
 import Section, { type T_Background } from "@/components/Section";
 import { lilita_one } from "fonts/fonts";
@@ -7,6 +8,8 @@ import Button from "@/components/Button";
 import { COSMIX_URL } from "@/data/apps";
 
 const CATEGORIES = ["UI", "Sound", "3D", "Video", "Images"];
+/** The registry mark's bands (public/icons/registry.svg), in order: rose, amber, emerald, sky. */
+const BANDS = ["#f43f5e", "#fbbf24", "#34d399", "#60a5fa"];
 
 /**
  * The asset registry: the shared library every app (and any third-party
@@ -33,7 +36,7 @@ export default function AssetRegistry(p: {
               className={styles.icon}
               draggable={false}
             />
-            <span className={styles.name}>Cosmix</span>
+            <span className={styles.name}>Cosmix: Asset Hub</span>
           </div>
           <h2 className={cx(lilita_one.className, styles.title)}>
             The asset registry built for personal agents
@@ -43,14 +46,6 @@ export default function AssetRegistry(p: {
             search, license, download and modify production-ready assets from
             the registry. Save space, save time, save tokens.
           </p>
-
-          <ul className={styles.categories}>
-            {CATEGORIES.map((c) => (
-              <li key={c} className={styles.category}>
-                {c}
-              </li>
-            ))}
-          </ul>
 
           <Button
             href={COSMIX_URL}
@@ -78,7 +73,27 @@ export default function AssetRegistry(p: {
           </Button>
         </div>
 
-        <RegistryMock />
+        {/* The registry window, with the asset categories in a line beneath it. */}
+        <div className={styles.showcase}>
+          <RegistryMock />
+
+          <ul className={styles.categories}>
+            {CATEGORIES.map((c, i) => (
+              <li
+                key={c}
+                className={styles.category}
+                style={
+                  {
+                    "--band": BANDS[i % BANDS.length],
+                    "--delay": `${Math.min(i, 5) * 4}%`,
+                  } as CSSProperties
+                }
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );
