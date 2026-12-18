@@ -1,15 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
-import Link from "next/link";
 import styles from "./AppSpotlights.module.css";
 import Section from "@/components/Section";
-import HashLink from "@/components/HashLink";
+import Button from "@/components/Button";
+import ExternalArrow from "@/components/ExternalArrow";
 import FeatureTabs from "./FeatureTabs";
 import { lilita_one } from "fonts/fonts";
 import { cx } from "../utils/common";
 import {
   APPS,
   STATUS_LABEL,
-  platformLabel,
   type T_AppId,
 } from "@/data/apps";
 
@@ -62,30 +61,16 @@ export default function AppSpotlights(p: {
 
               <div className={styles.details}>
                 <div className={styles.footer}>
-                  {live ? (
-                    <Link
-                      href={app.href}
-                      target="_blank"
-                      rel="noopener"
-                      className={styles.cta}
-                    >
-                      <span className={styles.ctaLabel}>Try {app.name}</span>
-                      <span className={styles.platforms}>
-                        {platformLabel(app)}
-                      </span>
-                      <Arrow />
-                    </Link>
-                  ) : (
-                    <HashLink href="#notify" className={styles.cta}>
-                      <span className={styles.ctaLabel}>
-                        Get notified at launch
-                      </span>
-                      <span className={styles.platforms}>
-                        {platformLabel(app)}
-                      </span>
-                      <Arrow />
-                    </HashLink>
-                  )}
+                  <Button
+                    href={live ? app.href : "#notify"}
+                    target={live ? "_blank" : undefined}
+                    rel={live ? "noopener" : undefined}
+                    type="custom"
+                    className={cx(styles.cta, "gap-2")}
+                  >
+                    {live ? `Try ${app.name}` : "Get notified at launch"}
+                    <ExternalArrow />
+                  </Button>
                 </div>
               </div>
 
@@ -99,34 +84,5 @@ export default function AppSpotlights(p: {
         );
       })}
     </>
-  );
-}
-
-/* Two stacked copies of the arrow inside a round chip: on hover the first
-   slides out to the right while the second slides in from the left. */
-function Arrow() {
-  return (
-    <span className={styles.ctaArrow} aria-hidden="true">
-      <ArrowGlyph className={styles.arrowOut} />
-      <ArrowGlyph className={styles.arrowIn} />
-    </span>
-  );
-}
-
-function ArrowGlyph(p: { className: string }) {
-  return (
-    <svg
-      className={p.className}
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
   );
 }

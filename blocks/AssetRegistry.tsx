@@ -5,6 +5,7 @@ import { lilita_one } from "fonts/fonts";
 import { cx } from "../utils/common";
 import RegistryMock from "@/components/mocks/RegistryMock";
 import Button from "@/components/Button";
+import ExternalArrow from "@/components/ExternalArrow";
 import { COSMIX_URL } from "@/data/apps";
 
 const CATEGORIES = ["UI", "Sound", "3D", "Video", "Images"];
@@ -57,19 +58,7 @@ export default function AssetRegistry(p: {
             Visit
             {/* Screen readers get the full name; the arrow marks an external link. */}
             <span className="sr-only"> Cosmix</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 11 11 5M6 5h5v5" />
-            </svg>
+            <ExternalArrow />
           </Button>
         </div>
 

@@ -1,7 +1,14 @@
-/* The accent darkened toward ink, so light accents (FileBuff's amber) stay
-   readable on the pastel grounds. --app-accent comes from the spotlight. */
+/* The accent darkened toward ink, so it stays readable on the pastel grounds.
+   --app-accent comes from the spotlight, which can also override each colour
+   with --app-tab-ink (pill text), --app-tab-border (unselected pill outline),
+   --app-tab-fill and --app-tab-on-fill (the selected pill) when the accent is too light for these defaults. */
 .root {
-  --tab-ink: color-mix(in srgb, var(--app-accent), var(--ink) 35%);
+  --tab-ink: var(
+    --app-tab-ink,
+    color-mix(in srgb, var(--app-accent), var(--ink) 35%)
+  );
+  --tab-fill: var(--app-tab-fill, var(--tab-ink));
+  --tab-on-fill: var(--app-tab-on-fill, #fff);
   /* Clear of the visual's offset drop shadow above. */
   margin-top: var(--space-7);
 }
@@ -18,7 +25,11 @@
    the CTA, so it reads as pressed in. */
 .tab {
   padding: 6px 14px;
-  border: 1.5px solid color-mix(in srgb, var(--app-accent) 35%, var(--ground));
+  border: 1.5px solid
+    var(
+      --app-tab-border,
+      color-mix(in srgb, var(--app-accent) 35%, var(--ground))
+    );
   border-radius: 999px;
   background: color-mix(in srgb, var(--ground), #fff 60%);
   font-family: var(--font-comic-mono), ui-monospace, monospace;
@@ -45,9 +56,9 @@
 
 .tab[aria-selected="true"] {
   border-color: var(--ink);
-  background: var(--tab-ink);
-  color: #fff;
-  box-shadow: 2px 2px 0 color-mix(in srgb, var(--app-accent) 45%, var(--ground));
+  background: var(--tab-fill);
+  color: var(--tab-on-fill);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--app-shadow-hue, var(--app-accent)) 45%, var(--ground));
   translate: none;
 }
 
