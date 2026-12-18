@@ -1,0 +1,45 @@
+.emoji {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: 1.6em;
+  line-height: 1;
+  /* Overhang the pill a little instead of making it taller. */
+  margin-block: -0.2em;
+  transform-origin: 50% 80%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emoji {
+    /* A short wiggle at the start of each 4s cycle, then still. */
+    animation: party-wiggle 4s ease-in-out 1s infinite;
+  }
+}
+
+@keyframes party-wiggle {
+  0% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  4% {
+    rotate: -18deg;
+    scale: 1.25;
+  }
+  8% {
+    rotate: 16deg;
+  }
+  12% {
+    rotate: -12deg;
+  }
+  16% {
+    rotate: 8deg;
+    scale: 1.1;
+  }
+  20% {
+    rotate: -4deg;
+  }
+  24%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
