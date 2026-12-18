@@ -1,7 +1,9 @@
 .container {
   padding-top: var(--space-10);
   padding-bottom: var(--space-10);
-  overflow: hidden;
+  /* clip, not hidden: hidden makes this a scroll container, which would
+     capture the view() timelines below so they never advance. */
+  overflow: clip;
 }
 
 .header {
@@ -61,4 +63,54 @@
   background: var(--illustration);
   rotate: -6deg;
   filter: drop-shadow(6px 6px 0 var(--ground-deep));
+}
+
+/*
+ * Scroll transition, as in the other sections (scroll-driven, no JS). The
+ * last section, so only an "in": the badge is slapped on with a spin, then
+ * the title, the form and the fine print rise in a short stagger.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .illustration {
+      animation: epi-badge-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .header > * {
+      --delay: 0%;
+      animation: epi-rise-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry var(--delay) cover calc(30% + var(--delay));
+    }
+
+    .header > :nth-child(2) {
+      --delay: 6%;
+    }
+
+    .header > :nth-child(n + 3) {
+      --delay: 12%;
+    }
+  }
+}
+
+/* Ends on the badge's own -6deg tilt (the `rotate` it's at when idle). */
+@keyframes epi-badge-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -200deg;
+  }
+  70% {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes epi-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
 }
