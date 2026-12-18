@@ -39,12 +39,12 @@ export default function AssetRegistry(p: {
             <span className={styles.name}>Cosmix: Asset Hub</span>
           </div>
           <h2 className={cx(lilita_one.className, styles.title)}>
-            The asset registry built for personal agents
+            Assets built for personal agents to manage
           </h2>
           <p className={styles.lead}>
-            One source for creative assets. Agents can pull what they need:
-            search, license, download and modify production-ready assets from
-            the registry. Save space, save time, save tokens.
+            One source for creative assets. Agents search what they need, remix
+            and download production-ready assets instead of from scratch. Save
+            space, save time, save tokens.
           </p>
 
           <Button
