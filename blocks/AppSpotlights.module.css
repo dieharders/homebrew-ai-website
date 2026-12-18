@@ -93,6 +93,13 @@
   .intro {
     padding-bottom: var(--space-6);
   }
+
+  /* Hug the button rather than stretch down the media's height: its scroll
+     fade-out (below) is timed off its own box, so a tall box would leave the
+     button on screen after the copy above it has gone. */
+  .details {
+    align-self: start;
+  }
 }
 
 .identity {
@@ -246,7 +253,7 @@
 
     .details {
       animation:
-        spot-details-in linear backwards,
+        spot-copy-in linear backwards,
         spot-copy-out linear forwards;
       animation-timeline: view(), view();
       animation-range:
@@ -270,13 +277,6 @@
   from {
     opacity: 0;
     translate: calc(var(--dir) * -60px) 0;
-  }
-}
-
-@keyframes spot-details-in {
-  from {
-    opacity: 0;
-    translate: 0 40px;
   }
 }
 

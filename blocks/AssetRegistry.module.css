@@ -110,6 +110,11 @@
  * The mark spins in, the copy follows, and the category pills drop in one by
  * one like assets landing in the library. The registry window tilts up from
  * flat, as if being lifted off a desk, and lays back down on the way out.
+ *
+ * The copy and pills fade out over the last 30vh before each leaves the top,
+ * as in the app spotlights, rather than over a share of its own height: that
+ * would let short ones (the Visit button, the pills) linger at full strength
+ * until they're under the header, long after the taller lead has faded.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -120,7 +125,7 @@
       animation-timeline: view(), view();
       animation-range:
         entry 0% cover 30%,
-        exit 20% exit 100%;
+        exit calc(100% - 30vh) exit 100%;
     }
 
     .name,
@@ -133,7 +138,7 @@
       animation-timeline: view(), view();
       animation-range:
         entry 0% cover 30%,
-        exit 20% exit 100%;
+        exit calc(100% - 30vh) exit 100%;
     }
 
     /* --delay staggers the pills; it is set per pill in AssetRegistry.tsx. */
@@ -144,7 +149,7 @@
       animation-timeline: view(), view();
       animation-range:
         entry var(--delay, 0%) cover calc(28% + var(--delay, 0%)),
-        exit 20% exit 100%;
+        exit calc(100% - 30vh) exit 100%;
     }
 
     /* The RegistryMock window. */
