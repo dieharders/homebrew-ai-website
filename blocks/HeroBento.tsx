@@ -43,6 +43,19 @@ export default function HeroBento({
   videoSrc,
   className,
 }: HeroBentoProps) {
+  // With a video, the kicker is stuck on the card's bottom-right corner
+  // (opposite the mascot); without one, it sits above the headline.
+  const kickerSticker = kicker && (
+    <p className={cx(styles.kicker, videoSrc && styles.kickerOnCard)}>
+      {kickerEmoji ? (
+        <PartyEmoji emoji={kickerEmoji} />
+      ) : (
+        <span className={styles.liveDot} aria-hidden="true" />
+      )}
+      {kicker}
+    </p>
+  );
+
   return (
     <section className={cx(styles.container, className)}>
       {/* Ground decoration: two foam blobs in the corners, with the doodle
@@ -59,16 +72,7 @@ export default function HeroBento({
 
       <div className={styles.content}>
         <div className={styles.copy}>
-          {kicker && (
-            <p className={styles.kicker}>
-              {kickerEmoji ? (
-                <PartyEmoji emoji={kickerEmoji} />
-              ) : (
-                <span className={styles.liveDot} aria-hidden="true" />
-              )}
-              {kicker}
-            </p>
-          )}
+          {!videoSrc && kickerSticker}
           <h1 className={styles.headline}>
             <Headline text={headline} highlight={highlight} />
           </h1>
@@ -117,6 +121,7 @@ export default function HeroBento({
               className={styles.mascot}
               draggable={false}
             />
+            {kickerSticker}
           </div>
         )}
       </div>
