@@ -2,6 +2,7 @@ import styles from "./HeroBento.module.css";
 import { cx } from "@/utils/common";
 import Button from "@/components/Button";
 import VideoPlayer from "@/components/VideoPlayer";
+import PartyEmoji from "@/components/PartyEmoji";
 
 interface HeroBentoProps {
   headline: string;
@@ -10,6 +11,8 @@ interface HeroBentoProps {
   tagline: string;
   /** Small sticker above the headline, e.g. which apps are live. Not a link. */
   kicker?: string;
+  /** Emoji at the start of the kicker; wiggles and pops confetti. */
+  kickerEmoji?: string;
   primaryCTA: { text: string; href: string };
   secondaryCTA?: { text: string; href: string };
   videoSrc?: string;
@@ -34,11 +37,25 @@ export default function HeroBento({
   highlight,
   tagline,
   kicker,
+  kickerEmoji,
   primaryCTA,
   secondaryCTA,
   videoSrc,
   className,
 }: HeroBentoProps) {
+  // With a video, the kicker is stuck on the card's bottom-right corner
+  // (opposite the mascot); without one, it sits above the headline.
+  const kickerSticker = kicker && (
+    <p className={cx(styles.kicker, videoSrc && styles.kickerOnCard)}>
+      {kickerEmoji ? (
+        <PartyEmoji emoji={kickerEmoji} />
+      ) : (
+        <span className={styles.liveDot} aria-hidden="true" />
+      )}
+      {kicker}
+    </p>
+  );
+
   return (
     <section className={cx(styles.container, className)}>
       {/* Ground decoration: two foam blobs in the corners, with the doodle
@@ -55,12 +72,7 @@ export default function HeroBento({
 
       <div className={styles.content}>
         <div className={styles.copy}>
-          {kicker && (
-            <p className={styles.kicker}>
-              <span className={styles.liveDot} aria-hidden="true" />
-              {kicker}
-            </p>
-          )}
+          {!videoSrc && kickerSticker}
           <h1 className={styles.headline}>
             <Headline text={headline} highlight={highlight} />
           </h1>
@@ -109,6 +121,7 @@ export default function HeroBento({
               className={styles.mascot}
               draggable={false}
             />
+            {kickerSticker}
           </div>
         )}
       </div>

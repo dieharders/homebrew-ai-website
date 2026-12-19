@@ -1,6 +1,6 @@
 {
   "name": "openbrew-website",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": false,
   "packageManager": "pnpm@9.15.9",
   "engines": {
@@ -15,6 +15,7 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@hiseb/confetti": "^2.2.0",
     "@tailwindcss/postcss": "^4.1.18",
     "btoa": "^1.2.1",
     "clsx": "^2.1.1",

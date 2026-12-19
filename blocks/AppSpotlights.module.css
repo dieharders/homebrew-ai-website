@@ -19,6 +19,17 @@
   --ground-deep: #f5cd85;
   --doodle-tile: url("/doodle/filebuff.svg");
   background: var(--ground);
+  /* Butter yellow is too light for the feature tabs' darkened-accent default
+     (it goes olive): the selected pill is the yellow warmed with a little of
+     the mark's orange (#f59e0b) under ink text, the others warm amber. */
+  --app-tab-fill: color-mix(in srgb, #ffd84d, #f59e0b 30%);
+  --app-tab-on-fill: var(--ink);
+  --app-tab-ink: #b45309;
+  /* Drop shadows (media, button, selected tab) tint from the mark's orange
+     rather than the butter accent, which is too pale to read as a shadow. */
+  --app-shadow-hue: #f59e0b;
+  /* Unselected tab outlines in that same shadow orange. */
+  --app-tab-border: color-mix(in srgb, #f59e0b 45%, var(--ground));
 }
 
 .ground.ground-paperbuff {
@@ -81,6 +92,13 @@
 
   .intro {
     padding-bottom: var(--space-6);
+  }
+
+  /* Hug the button rather than stretch down the media's height: its scroll
+     fade-out (below) is timed off its own box, so a tall box would leave the
+     button on screen after the copy above it has gone. */
+  .details {
+    align-self: start;
   }
 }
 
@@ -151,37 +169,15 @@
   margin-bottom: var(--space-6);
 }
 
-/* Label and platforms stack on the left; the arrow chip sits on the right,
-   centred across both lines. */
+/* Flat, in the app's own hue, with an ink outline and a hard shadow in the
+   app's hue (the same tint as the media's shadow): hover lifts it, press
+   pushes it flat. */
 .cta {
-  --cta-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  display: inline-grid;
-  grid-template-columns: auto auto;
-  grid-template-areas: "label arrow" "platforms arrow";
-  align-items: center;
-  column-gap: var(--space-5);
-  row-gap: 2px;
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
-  border-radius: var(--ui-radius-md);
-  font-weight: 700;
-  /* Each spotlight's own hue, lit from the top like the Plans cards: a lighter
-     tint of the accent at the top settling into the full colour. The lit top
-     pulls white text below 4.5:1, so a soft dark text-shadow keeps the label
-     legible where it sits in the highlight. */
+  --cta-shadow: color-mix(in srgb, var(--app-shadow-hue, var(--app-accent)) 45%, var(--ground));
   color: #fff;
-  text-shadow: 0 1px 2px color-mix(in srgb, var(--app-accent), #000 45%);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--app-accent), #fff 30%) 0%,
-    var(--app-accent) 45%
-  );
+  background: var(--app-accent);
   border: var(--ink-line);
-  /* Hard shadow in the app's hue, the same tint as the media's shadow. */
-  --cta-shadow: color-mix(in srgb, var(--app-accent) 45%, var(--ground));
   box-shadow: 4px 4px 0 var(--cta-shadow);
-  transition:
-    transform 0.35s var(--cta-ease),
-    box-shadow 0.35s var(--cta-ease);
 }
 
 .cta:hover,
@@ -193,108 +189,22 @@
 .cta:active {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--cta-shadow);
-  transition-duration: 0.1s;
 }
 
-.ctaLabel {
-  grid-area: label;
-  white-space: nowrap;
-}
-
-/* Secondary line inside the button. Muted via opacity of the button's own
-   text colour so it stays legible on any accent. */
-.platforms {
-  grid-area: platforms;
-  font-size: 0.8rem;
-  font-weight: 400;
-  opacity: 0.85;
-}
-
-/* Round chip holding two arrows; overflow clips the one that's off-stage. */
-.ctaArrow {
-  grid-area: arrow;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.18);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
-  transition:
-    background 0.35s var(--cta-ease),
-    color 0.35s var(--cta-ease),
-    transform 0.35s var(--cta-ease);
-}
-
-.ctaArrow svg {
-  grid-area: 1 / 1;
-  transition: transform 0.45s var(--cta-ease);
-}
-
-.arrowOut {
-  animation: arrow-beckon 3.2s var(--cta-ease) infinite;
-}
-
-.arrowIn {
-  transform: translateX(-36px);
-}
-
-/* Hover: the chip turns white with an accent arrow, the old arrow shoots off
-   to the right and a new one slides in from the left. */
-.cta:hover .ctaArrow,
-.cta:focus-visible .ctaArrow {
-  background: #fff;
-  color: var(--app-accent);
-  transform: rotate(-8deg) scale(1.06);
-}
-
-.cta:hover .arrowOut,
-.cta:focus-visible .arrowOut {
-  animation: none;
-  transform: translateX(36px);
-}
-
-.cta:hover .arrowIn,
-.cta:focus-visible .arrowIn {
-  transform: translateX(0);
-  transition-delay: 0.08s;
-}
-
-/* Idle: a small double-nudge every few seconds so the button invites a click. */
-@keyframes arrow-beckon {
-  0%,
-  70%,
-  100% {
-    transform: translateX(0);
-  }
-  78% {
-    transform: translateX(5px);
-  }
-  84% {
-    transform: translateX(0);
-  }
-  90% {
-    transform: translateX(3px);
-  }
-}
-
+/* Reduced motion: the button keeps its shadow changes but never moves. */
 @media (prefers-reduced-motion: reduce) {
   .cta,
-  .ctaArrow,
-  .ctaArrow svg {
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:active {
+    transform: none;
     transition: none;
   }
+}
 
-  .arrowOut {
-    animation: none;
-  }
-
-  .cta:hover,
-  .cta:focus-visible {
-    transform: none;
-  }
+/* White on butter yellow is too faint; ink reads. */
+.ground-filebuff .cta {
+  color: var(--ink);
 }
 
 .media {
@@ -311,7 +221,7 @@
      hard offset shadow in the app's hue mixed into the ground. */
   --media-shadow:
     0 0 0 2.5px var(--ink),
-    10px 10px 0 2.5px color-mix(in srgb, var(--app-accent) 45%, var(--ground));
+    10px 10px 0 2.5px color-mix(in srgb, var(--app-shadow-hue, var(--app-accent)) 45%, var(--ground));
 }
 
 /*
@@ -354,7 +264,7 @@
 
     .details {
       animation:
-        spot-details-in linear backwards,
+        spot-copy-in linear backwards,
         spot-copy-out linear forwards;
       animation-timeline: view(), view();
       animation-range:
@@ -378,13 +288,6 @@
   from {
     opacity: 0;
     translate: calc(var(--dir) * -60px) 0;
-  }
-}
-
-@keyframes spot-details-in {
-  from {
-    opacity: 0;
-    translate: 0 40px;
   }
 }
 

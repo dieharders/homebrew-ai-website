@@ -130,6 +130,10 @@
  *
  * Cards rise out of a blur in a left-to-right wave across each row, and the
  * icon pops in with a little spin just behind its card.
+ *
+ * The "out" runs over the last 30vh before each leaves the top rather than a
+ * share of its own height, which for these short cards left them at full
+ * strength until they were under the header.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -140,7 +144,7 @@
       animation-timeline: view(), view();
       animation-range:
         entry 0% cover 35%,
-        exit 20% exit 100%;
+        exit calc(100% - 30vh) exit 100%;
     }
 
     .feature {
@@ -151,7 +155,7 @@
       animation-timeline: view(), view();
       animation-range:
         entry var(--delay) cover calc(30% + var(--delay)),
-        exit 30% exit 100%;
+        exit calc(100% - 30vh) exit 100%;
     }
 
     .iconContainer {

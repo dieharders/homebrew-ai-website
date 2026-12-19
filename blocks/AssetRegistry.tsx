@@ -5,6 +5,7 @@ import { lilita_one } from "fonts/fonts";
 import { cx } from "../utils/common";
 import RegistryMock from "@/components/mocks/RegistryMock";
 import Button from "@/components/Button";
+import ExternalArrow from "@/components/ExternalArrow";
 import { COSMIX_URL } from "@/data/apps";
 
 const CATEGORIES = ["UI", "Sound", "3D", "Video", "Images"];
@@ -39,12 +40,12 @@ export default function AssetRegistry(p: {
             <span className={styles.name}>Cosmix: Asset Hub</span>
           </div>
           <h2 className={cx(lilita_one.className, styles.title)}>
-            The asset registry built for personal agents
+            Assets built for personal agents to manage
           </h2>
           <p className={styles.lead}>
-            One source for creative assets. Agents can pull what they need:
-            search, license, download and modify production-ready assets from
-            the registry. Save space, save time, save tokens.
+            One source for creative assets. Agents search what they need, remix
+            and download production-ready assets instead of from scratch. Save
+            space, save time, save tokens.
           </p>
 
           <Button
@@ -57,19 +58,7 @@ export default function AssetRegistry(p: {
             Visit
             {/* Screen readers get the full name; the arrow marks an external link. */}
             <span className="sr-only"> Cosmix</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 11 11 5M6 5h5v5" />
-            </svg>
+            <ExternalArrow />
           </Button>
         </div>
 

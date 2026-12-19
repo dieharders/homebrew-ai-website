@@ -258,10 +258,35 @@
   }
 }
 
-/* One load moment: the mascot is slapped onto the card. */
+/* The kicker, stuck over the card's bottom-right corner like a second
+   sticker. It may wrap on narrow screens rather than run off the card. */
+.kickerOnCard {
+  position: absolute;
+  z-index: 2;
+  right: -4px;
+  bottom: -6px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  rotate: -3deg;
+}
+
+@media screen and (min-width: 900px) {
+  /* Overhang stays inside .content's --page-padding (24px), leaving room for
+     the -3deg rotation and the hard shadow; the hero clips its overflow. */
+  .kickerOnCard {
+    right: -18px;
+    bottom: -10px;
+  }
+}
+
+/* One load moment: the mascot is slapped onto the card, then the kicker. */
 @media (prefers-reduced-motion: no-preference) {
   .mascot {
     animation: sticker-slap 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s both;
+  }
+
+  .kickerOnCard {
+    animation: sticker-slap 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;
   }
 
   .liveDot::after {
