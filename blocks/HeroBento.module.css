@@ -271,8 +271,10 @@
 }
 
 @media screen and (min-width: 900px) {
+  /* Overhang stays inside .content's --page-padding (24px), leaving room for
+     the -3deg rotation and the hard shadow; the hero clips its overflow. */
   .kickerOnCard {
-    right: -28px;
+    right: -18px;
     bottom: -10px;
   }
 }

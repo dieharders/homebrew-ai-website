@@ -191,6 +191,17 @@
   box-shadow: 0 0 0 var(--cta-shadow);
 }
 
+/* Reduced motion: the button keeps its shadow changes but never moves. */
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta:hover,
+  .cta:focus-visible,
+  .cta:active {
+    transform: none;
+    transition: none;
+  }
+}
+
 /* White on butter yellow is too faint; ink reads. */
 .ground-filebuff .cta {
   color: var(--ink);
